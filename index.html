@@ -2146,6 +2146,83 @@
     }
     .nav-pop { display: none; }
     @media (min-width: 1001px) { .nav-pop { display: block; } }
+
+    /* ── Speed pass (Nov 2026) ──
+       Frosted blur only where detail sits behind the glass (header, menu, the Home cards over the cover);
+       elsewhere the backdrop is a smooth gradient, so translucency alone gives the same look without
+       re-blurring on every scroll frame. Entrances use opacity and transform only (GPU-composited). */
+    .section, .profile, .pub-side.section { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    #home .profile, #home .intro-card { -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+    body::before { animation: none; }
+    @keyframes tabIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .tab-page.entering { animation: tabIn 0.28s cubic-bezier(.2,.7,.2,1) both; }
+    .js .reveal.in .stagger > * { animation: rise 0.38s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 40ms + 40ms); }
+    .banner-title { animation-duration: 0.4s; }
+    .r-card, .hl, .stat, .cv-card, .award-card, .pub-row, .skill-tile, .cert, .lang, .ci, .pstat, .office-card, .ach-item {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+    }
+    /* banner zoom on its own GPU layer: the photo is no longer repainted every frame */
+    .page-banner { background: #00102b; isolation: isolate; animation: none; }
+    .page-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--banner) center / cover no-repeat;
+      animation: bannerZoom 14s ease-out both; }
+    @keyframes bannerZoom { from { transform: scale(1.1); } to { transform: scale(1.0); } }
+
+    /* ── Additional Achievements ── */
+    .ach-block { margin-top: 2rem; padding: 0; border: none; background: none; box-shadow: none; }
+    .ach-block::before { content: none; }
+    .ach-head { display: flex; align-items: center; gap: 0.55rem; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin-bottom: 0.9rem; }
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 0.85rem; }
+    .ach-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--ac) 12%, transparent), transparent 55%), var(--tile);
+      border: 1px solid var(--tile-border);
+      box-shadow: var(--tile-shadow);
+    }
+    .ach-item:hover { transform: translateY(-5px); background-color: var(--tile-hover); box-shadow: var(--tile-shadow-hover); }
+    .ach-ic { flex-shrink: 0; width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+      color: var(--ac); background: color-mix(in srgb, var(--ac) 14%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 0 0 1px color-mix(in srgb, var(--ac) 22%, transparent); }
+    .ach-ic svg { width: 20px; height: 20px; }
+    .ach-body { min-width: 0; }
+    .ach-t { font-size: 0.95rem; font-weight: 650; line-height: 1.4; color: var(--text); }
+    .ach-d { font-size: 0.84rem; line-height: 1.55; color: var(--text-2); margin-top: 0.2rem; }
+    .ach-tag { display: inline-block; margin-top: 0.35rem; font-family: var(--mono-font); font-size: 0.75rem; color: var(--ac);
+      background: color-mix(in srgb, var(--ac) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ac) 28%, transparent);
+      border-radius: 999px; padding: 0.12rem 0.6rem; white-space: nowrap; }
+
+    /* ── More glass across the site (static layers, no blur cost) ── */
+    /* light rim around each panel: bright top-left edge fading to the lower right */
+    .section:not(.pub-side) { position: relative; }      /* the filter panel keeps position: sticky */
+    .section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(150deg, rgba(255,255,255,0.95), rgba(255,255,255,0.15) 38%, rgba(255,255,255,0.05) 62%, rgba(255,255,255,0.55));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      pointer-events: none;
+    }
+    :root[data-theme="dark"] .section::after { background: linear-gradient(150deg, rgba(200,240,255,0.35), rgba(200,240,255,0.05) 38%, transparent 62%, rgba(200,240,255,0.18)); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .section::after { background: linear-gradient(150deg, rgba(200,240,255,0.35), rgba(200,240,255,0.05) 38%, transparent 62%, rgba(200,240,255,0.18)); } }
+    /* glossy glass social buttons */
+    .sb-link { background-image: linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.08) 48%, rgba(255,255,255,0) 52%, rgba(255,255,255,0.12) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -2px 6px rgba(0,0,0,0.12), 0 6px 16px color-mix(in srgb, var(--pc) 38%, transparent); }
+    /* glass fields, back-to-top button and footer */
+    .pub-search, .pub-year { background: var(--tile); border: 1px solid var(--tile-border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); border-radius: 999px; }
+    .pub-year { border-radius: 12px; }
+    .to-top { background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%), rgba(4,41,58,0.82);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 22px rgba(0,20,40,0.35); }
+    footer { background: var(--glass-sheen), var(--glass); border-top: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
   </style>
 </head>
 <body id="top">
@@ -3235,14 +3312,29 @@
     </div>
 
     <div class="ach-block">
-      <p class="group-title">Additional Achievements</p>
-      <ul class="ach-list ach-checks">
-        <li><strong>Final-year project funded by the National Grassroots ICT Research Initiative (NGIRI)</strong>, for the intelligent IoT-based power theft detection system at UST Bannu</li>
-        <li><strong>Prime Minister merit-based laptop award</strong>, received during the B.E. at UST Bannu</li>
-        <li><strong>Certificate of Appreciation, Embassy of Pakistan, Seoul</strong>, for distinguished service to the Pakistani students &amp; scholars community in the Republic of Korea (June 2026)</li>
-        <li>Best Event Management &amp; Organizing &mdash; UST Bannu</li>
-        <li>Best Attendance certificate (HSSC)</li>
-      </ul>
+      <h3 class="ach-head">Additional Achievements <span class="g-count">5</span></h3>
+      <div class="ach-grid">
+        <article class="ach-item" style="--ac:var(--pv-j)">
+          <span class="ach-ic"><svg><use href="#i-bulb"/></svg></span>
+          <div class="ach-body"><h4 class="ach-t">Final-year project funded by the National Grassroots ICT Research Initiative (NGIRI)</h4><p class="ach-d">For the intelligent IoT-based power theft detection system at UST Bannu</p></div>
+        </article>
+        <article class="ach-item" style="--ac:#d97706">
+          <span class="ach-ic"><svg><use href="#i-medal"/></svg></span>
+          <div class="ach-body"><h4 class="ach-t">Prime Minister merit-based laptop award</h4><p class="ach-d">Received during the B.E. at UST Bannu</p></div>
+        </article>
+        <article class="ach-item" style="--ac:#059669">
+          <span class="ach-ic"><svg><use href="#i-community"/></svg></span>
+          <div class="ach-body"><h4 class="ach-t">Certificate of Appreciation, Embassy of Pakistan, Seoul</h4><span class="ach-tag">June 2026</span><p class="ach-d">For distinguished service to the Pakistani students &amp; scholars community in the Republic of Korea</p></div>
+        </article>
+        <article class="ach-item" style="--ac:var(--pv-c)">
+          <span class="ach-ic"><svg><use href="#i-mic"/></svg></span>
+          <div class="ach-body"><h4 class="ach-t">Best Event Management &amp; Organizing</h4><p class="ach-d">UST Bannu</p></div>
+        </article>
+        <article class="ach-item" style="--ac:var(--pv-t)">
+          <span class="ach-ic"><svg><use href="#i-check"/></svg></span>
+          <div class="ach-body"><h4 class="ach-t">Best Attendance certificate</h4><p class="ach-d">HSSC</p></div>
+        </article>
+      </div>
     </div>
   </section>
   </div>
@@ -3530,7 +3622,7 @@
   });
 
   /* ── Motion helpers: stagger index for card grids; fade-up when a tab opens ── */
-  ['.research-grid', '.hl-grid', '.stats', '.cv-cards', '.pub-list', '.award-grid', '.skill-grid', '.cert-grid', '.lang-grid', '.hobby-list', '.pub-stats', '.news-list']
+  ['.research-grid', '.hl-grid', '.ach-grid', '.stats', '.cv-cards', '.pub-list', '.award-grid', '.skill-grid', '.cert-grid', '.lang-grid', '.hobby-list', '.pub-stats', '.news-list']
     .forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (g) {
         g.classList.add('stagger');
