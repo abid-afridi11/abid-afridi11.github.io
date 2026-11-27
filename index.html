@@ -2089,6 +2089,63 @@
     .pv-bar b { font-size: 0.75rem; font-weight: 700; color: var(--text); }
     .pv-bar small { font-family: var(--mono-font); font-size: 0.75rem; color: var(--text-muted); }
     @media (max-width: 760px) { .pub-viz { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ── Full-width layout (Nov 2026): cards and sections span the screen ──
+       Side margins scale with the window; long text keeps a readable measure. */
+    @media (min-width: 621px) {
+      :root { --page-w: 100%; --gutter: clamp(1.25rem, 2.2vw, 3rem); }
+      .page { max-width: none; padding: 0 var(--gutter); }
+      .nav-wrap { max-width: none; padding: 0 var(--gutter); }
+      #main { padding-right: 76px; }                 /* clear of the 52 px social bar at 16 px from the edge */
+      .cv-card p, .cv-card li, .r-card p, .tl-desc { max-width: 110ch; }
+    }
+    @media (min-width: 1600px) {
+      .intro-card .about-text { column-count: 2; column-gap: 3rem; }
+      .intro-card .about-text p { break-inside: avoid; }
+    }
+
+    /* ── Glass menu: frosted capsule, white glass pill under the cursor ── */
+    @media (min-width: 1001px) {
+      nav ul {
+        position: relative;
+        padding: 4px;
+        gap: 2px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+        border: 1px solid rgba(255,255,255,0.16);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 24px rgba(0,12,28,0.22);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+      }
+      nav ul a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.34rem 0.8rem;
+        transition: color 0.25s, background 0.25s, box-shadow 0.25s; }
+      nav ul a:hover { background: transparent; }
+      nav ul a[aria-current] { background: rgba(255,255,255,0.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), inset 0 1px 0 rgba(255,255,255,0.3); }
+      nav ul a.is-pop { color: #0b2f44; }
+      nav ul a.is-pop[aria-current] { background: transparent; box-shadow: none; }
+      .nav-pop {
+        position: absolute;
+        z-index: 0;
+        top: 4px;
+        left: 0;
+        width: 0;
+        height: calc(100% - 8px);
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(226,238,246,0.92));
+        box-shadow: inset 0 1px 0 #ffffff, 0 0 0 1px rgba(255,255,255,0.55), 0 6px 18px rgba(0,16,40,0.35), 0 0 22px rgba(165,228,255,0.35);
+        opacity: 0;
+        transform: scale(0.85);
+        pointer-events: none;
+        transition: left 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+                    opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      nav ul.popping .nav-pop { opacity: 1; transform: scale(1); }
+      header .icon-btn { border-radius: 999px; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); transition: background 0.25s, color 0.25s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      header .icon-btn:hover { background: rgba(255,255,255,0.95); color: #0b2f44; transform: scale(1.08); }
+    }
+    .nav-pop { display: none; }
+    @media (min-width: 1001px) { .nav-pop { display: block; } }
   </style>
 </head>
 <body id="top">
@@ -2277,6 +2334,7 @@
           <li><a href="#awards"><svg class="nav-i" aria-hidden="true"><use href="#i-medal"/></svg>Awards</a></li>
           <li><a href="#skills"><svg class="nav-i" aria-hidden="true"><use href="#i-code"/></svg>Skills</a></li>
           <li><a href="#contact"><svg class="nav-i" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a></li>
+          <li class="nav-pop" aria-hidden="true"></li>
         </ul>
       </nav>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode"><svg><use href="#i-moon"/></svg></button>
@@ -3426,6 +3484,29 @@
   addEventListener('hashchange', function () { route(true); });
   route(false);
 
+  /* ── Glass menu: the white pill slides to the item under the cursor or keyboard focus ── */
+  (function () {
+    var ul = document.querySelector('nav ul'), pop = ul && ul.querySelector('.nav-pop');
+    if (!pop) return;
+    var cur = null;
+    function moveTo(a) {
+      if (cur) cur.classList.remove('is-pop');
+      cur = a;
+      a.classList.add('is-pop');
+      pop.style.left = a.offsetLeft + 'px';
+      pop.style.width = a.offsetWidth + 'px';
+      ul.classList.add('popping');
+    }
+    function hide() { if (cur) cur.classList.remove('is-pop'); cur = null; ul.classList.remove('popping'); }
+    [].forEach.call(ul.querySelectorAll('a'), function (a) {
+      a.addEventListener('mouseenter', function () { moveTo(a); });
+      a.addEventListener('focus', function () { if (a.matches(':focus-visible')) moveTo(a); });
+      a.addEventListener('blur', hide);
+      a.addEventListener('click', hide);
+    });
+    ul.addEventListener('mouseleave', hide);
+  })();
+
   /* ── Visitor flag counter (flagcounter.com) ─────────────────── */
   // Paste the image address of the counter, for example 'https://s05.flagcounter.com/count2/XXXX/bg_FFFFFF/...'.
   // While it is empty the flag button stays hidden.
@@ -4019,7 +4100,7 @@
       Z = narrow ? 1 : Math.max(1, Math.min(1.7, S / 78));
       // On phones the profile photo overlaps the bottom centre, so the globe moves right.
       // On wide screens the cover spans the window, so the globe is placed relative to the content column.
-      var pageW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--page-w')) || 1280;
+      var pageEl = document.querySelector('.page'), pageW = pageEl ? pageEl.clientWidth : 1280;
       var colW = Math.min(W, pageW), colX = (W - colW) / 2;
       cx = narrow ? W * 0.7 : colX + colW * (W < 1100 ? 0.62 : 0.55); cy = Hv * 0.45;   // clear of the legend and the tagline
       stars = [];
