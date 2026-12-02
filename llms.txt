@@ -1,0 +1,32 @@
+# Abid Afridi
+
+> Abid Afridi – Marie Skłodowska-Curie Doctoral Fellow at Aalto University, Finland. Researching 6G Non-Terrestrial Networks, network slicing, and resource optimization.
+
+Abid Afridi is a Marie Skłodowska-Curie Doctoral Fellow at Aalto University (Espoo, Finland), in the Wireless Signal Processing Group of the Department of Information and Communications Engineering, and part of the FOCAL Marie Skłodowska-Curie Doctoral Network. Abid Afridi holds an M.Sc. from the University of Ulsan (South Korea) and a B.E. from the University of Science and Technology Bannu (Pakistan).
+
+## Website
+
+- [Personal website](https://abid-afridi11.github.io/): profile, education, experience, publications, training, awards and contact
+
+## Profiles
+
+- [Google Scholar](https://scholar.google.com/citations?user=SswFXHwAAAAJ&hl=en)
+- [ResearchGate](https://www.researchgate.net/profile/Abid-Afridi)
+- [ORCID](https://orcid.org/0009-0003-0329-4630)
+- [LinkedIn](https://linkedin.com/in/abid-afridi)
+- [Web of Science](https://www.webofscience.com/wos/author/record/NWH-7426-2025)
+- [GitHub](https://github.com/abid-afridi11)
+
+## Publications
+
+- [Spatial and Temporal Correlation of Interference in a Narrow Multibeam LEO Satellite Random Access Network](https://ieeexplore.ieee.org/document/11753550). I. Angervuori, A. Afridi, R. Wichman. IEEE Access, vol. 14, pp. 165592–165603, 2026. DOI: 10.1109/ACCESS.2026.3746718
+- [6G SDVN: UAV-Assisted VANETs for AI-Enabled Controller Selection and Heterogeneous Multi-Band Connectivity](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11457669). M. Rafid, A. Afridi, S. Sualiheen, A. Iqbal, I. Ali, A. Akhunzada. IEEE Open Journal of the Communications Society, vol. 7, pp. 3439–3450, 2026. DOI: 10.1109/OJCOMS.2026.3678705
+- [Enhancing Physical Layer Security in WPCNs With IRS and Controlled Jamming for 6G IoT Applications](https://ieeexplore.ieee.org/abstract/document/10820371). I. Hameed, A. Afridi, M.-S. Baek, H.-K. Song. IEEE Access, vol. 13, pp. 4670–4682, 2025. DOI: 10.1109/ACCESS.2024.3525036
+- [Quantum PSO-Based Optimization of Secured IRS-Assisted Wireless-Powered IoT Networks](https://www.mdpi.com/2076-3417/14/24/11677). A. Afridi, I. Hameed, I. Koo. Applied Sciences (MDPI), vol. 14, no. 24, p. 11677, 2024. DOI: 10.3390/app142411677
+- [Throughput Maximization of Wireless Powered IoT Network With Hybrid NOMA-TDMA Scheme: A Genetic Algorithm Approach](https://ieeexplore.ieee.org/abstract/document/10518025). A. Afridi, I. Hameed, C. E. García, I. Koo. IEEE Access, vol. 12, pp. 65241–65253, 2024. DOI: 10.1109/ACCESS.2024.3396497
+- [An Efficient and Improved Model for Power Theft Detection in Pakistan](https://beei.org/index.php/EEI/article/view/3014). A. Afridi, A. Wahab, S. Khan, W. Ullah, S. Khan, S. Ul Islam, K. Hussain. Bulletin of Electrical Engineering and Informatics, vol. 10, no. 4, pp. 1828–1837, 2021. DOI: 10.11591/eei.v10i4.3014
+- [Resource Slicing for Time-Sensitive Data Traffic in Non-Terrestrial Networks with FSO ISLs](https://arxiv.org/abs/2610.31802). A. Afridi, A. A. Dowhuszko, R. Wichman, J. Hämäläinen. IEEE Global Communications Conference (GLOBECOM) Workshops, Macau, China, 2026 (accepted).
+- [Load Balancing in Non-Terrestrial Networks Using Free Space Optical Inter-satellite Links](https://ieeexplore.ieee.org/document/11588143). A. Afridi, A. A. Dowhuszko, J. Krivochiza, R. Wichman, J. Hämäläinen. IEEE International Conference on Communications (ICC), Glasgow, United Kingdom, pp. 1–6, 2026. DOI: 10.1109/ICC59461.2026.11588143
+- [Integrated Sensing and Communication (ISAC) in Secured Wireless Powered IoT Networks](https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11906326). A. Afridi, I. Hameed, I. Koo. Symposium of the Korean Institute of Communications and Information Sciences (KICS), Jeju, Korea, 2024.
+- [Enhancing Sum Throughput in Wireless Powered IoT Networks Using TDMA-Based Resource Allocation](https://ieeexplore.ieee.org/abstract/document/10373620). A. Afridi, I. Hameed, I. Koo. 26th International Conference on Mechatronics Technology (ICMT), Busan, South Korea, pp. 1–5, 2023. DOI: 10.1109/ICMT59920.2023.10373620
+- [Optimization of Resources Allocation and Security in Wireless Powered IoT Networks](https://oak.ulsan.ac.kr/handle/2021.oak/20147). A. Afridi. University of Ulsan, Ulsan, South Korea, 2025.
