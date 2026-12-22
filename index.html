@@ -2951,6 +2951,10 @@
     .mail-menu i { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-style: normal; font-weight: 700; font-size: 0.86rem; color: #fff; }
     .mail-menu i svg { width: 15px; height: 15px; }
     @keyframes mailIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    /* four highlights: one row on wide screens, two by two on tablets, one column on phones */
+    .hl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1099px) { .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 599px) { .hl-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body id="top">
@@ -3298,15 +3302,21 @@
     <p class="sec-sub">Recent papers and events</p>
     <div class="hl-grid">
       <a class="hl hl-j" href="#publications">
-        <span class="hl-top"><span class="hl-kind"><svg><use href="#i-doc"/></svg>Journal</span><span class="hl-date">Oct 2026</span></span>
-        <span class="hl-title">Spatial and Temporal Correlation of Interference in a Narrow Multibeam LEO Satellite Random Access Network</span>
-        <span class="hl-desc">Accepted in IEEE Access on 18 October 2026.</span>
+        <span class="hl-top"><span class="hl-kind"><svg><use href="#i-doc"/></svg>Journal</span><span class="hl-date">Dec 2026</span></span>
+        <span class="hl-title">Context-Aware Multi-Link Communication for Cooperative Vehicle Perception in 5G NR V2X Networks</span>
+        <span class="hl-desc">Accepted in IEEE Open Journal of the Communications Society on 15 December 2026.</span>
         <span class="hl-more">View publications &rarr;</span>
       </a>
       <a class="hl hl-c" href="#publications">
         <span class="hl-top"><span class="hl-kind"><svg><use href="#i-mic"/></svg>Conference</span><span class="hl-date">Dec 2026</span></span>
         <span class="hl-title">Resource Slicing for Time-Sensitive Data Traffic in Non-Terrestrial Networks with FSO ISLs</span>
         <span class="hl-desc">Presented on 7 December 2026 at the IEEE GLOBECOM 2026 Workshops, Macau SAR, China.</span>
+        <span class="hl-more">View publications &rarr;</span>
+      </a>
+      <a class="hl hl-j" href="#publications">
+        <span class="hl-top"><span class="hl-kind"><svg><use href="#i-doc"/></svg>Journal</span><span class="hl-date">Oct 2026</span></span>
+        <span class="hl-title">Spatial and Temporal Correlation of Interference in a Narrow Multibeam LEO Satellite Random Access Network</span>
+        <span class="hl-desc">Accepted in IEEE Access on 18 October 2026.</span>
         <span class="hl-more">View publications &rarr;</span>
       </a>
       <a class="hl hl-e" href="#workshops">
