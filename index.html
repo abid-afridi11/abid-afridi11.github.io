@@ -2726,8 +2726,7 @@
     .id-photo { position: relative; flex: 0 0 auto; width: clamp(150px, 14.5vw, 232px); aspect-ratio: 1; }
     .id-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; border-radius: 50%; border: 3px solid rgba(255,255,255,0.92); box-shadow: 0 24px 60px rgba(0,8,14,0.6); }
     .id-orbit { position: absolute; inset: -13%; width: 126%; height: 126%; overflow: visible; }
-    .hero-id h1 { font-family: var(--serif); font-size: clamp(3rem, 6.1vw, 6.4rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.035em; color: #fff; }
-    .hero-id h1 span { display: block; }
+    .hero-id h1 { font-family: var(--serif); font-size: clamp(3rem, 5.2vw, 6rem); font-weight: 700; line-height: 1; white-space: nowrap; letter-spacing: -0.035em; color: #fff; }
     .hero-id .role { margin-top: clamp(1.4rem, 2.6vh, 2.2rem); font-size: clamp(1.1rem, 1.55vw, 1.5rem); font-weight: 600; line-height: 1.35; color: var(--signal); }
     .hero-id .dept { margin-top: 0.4rem; font-size: clamp(0.95rem, 1.1vw, 1.1rem); line-height: 1.6; color: #cfe6ee; }
     .hero-id .loc { display: inline-flex; align-items: center; gap: 0.35rem; color: #cfe6ee; font-size: clamp(0.95rem, 1.1vw, 1.1rem); }
@@ -2777,7 +2776,7 @@
       .hero-hud { top: 68px; left: 1.1rem; max-width: none; }
       .id-top { gap: 1.1rem; }
       .id-photo { width: 112px; margin-left: 0.8rem; }
-      .hero-id h1 { font-size: clamp(2.7rem, 14vw, 3.6rem); }
+      .hero-id h1 { font-size: min(calc((100vw - 176px) / 4.8), 3.6rem); }
       .hero-id .p-links { justify-content: flex-start; margin-top: 1.3rem; }
       .hero-id .role { margin-top: 1.5rem; }
       .layout { margin-top: 1rem; }
@@ -2854,7 +2853,6 @@
 
     /* ── Page banners ── */
     .page-banner::before { background: linear-gradient(90deg, rgba(2,21,33,0.94) 0%, rgba(3,32,46,0.74) 42%, rgba(3,32,46,0.30) 100%); }
-    .banner-orbit { position: absolute; z-index: 0; right: 0; top: 0; height: 100%; width: min(100%, 900px); }
     .banner-title::after { background: var(--signal); }
     .banner-credit { z-index: 2; }
     @media (min-width: 621px) {
@@ -3098,7 +3096,7 @@
         <div class="id-photo"><img src="profile.webp" width="1102" height="976" alt="Abid Afridi">
           <svg class="id-orbit" viewBox="0 0 126 126" aria-hidden="true"><ellipse cx="63" cy="63" rx="60" ry="60" fill="none" stroke="#5fe3f5" stroke-opacity=".55" stroke-width=".7" stroke-dasharray="1 3.4" stroke-linecap="round"/><g><circle r="4.6" fill="#ffc452" fill-opacity=".25"/><circle r="2.1" fill="#ffc452"/><animateMotion dur="14s" repeatCount="indefinite" path="M63 3a60 60 0 1 1 -.01 0Z"/></g><g><circle r="1.5" fill="#5fe3f5"/><animateMotion dur="14s" begin="-7s" repeatCount="indefinite" path="M63 3a60 60 0 1 1 -.01 0Z"/></g></svg>
         </div>
-        <h1 class="id-name"><span>Abid </span><span>Afridi</span></h1>
+        <h1 class="id-name">Abid Afridi</h1>
       </div>
       <div class="p-info">
       <p class="role">Marie Skłodowska-Curie Doctoral Fellow</p>
@@ -4523,15 +4521,6 @@
     }
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
     addEventListener('hashchange', function () { requestAnimationFrame(onScroll); }); onScroll();
-    /* page banners: a satellite passes along its orbit and sends packets to the ground */
-    document.querySelectorAll('.page-banner').forEach(function (b, i) {
-      b.insertAdjacentHTML('afterbegin', '<svg class="banner-orbit" viewBox="0 0 760 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">'
-        + '<g fill="none" stroke="#9fe6f5"><path id="bo' + i + '" d="M-40 250Q360 -70 800 170" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="2 7" stroke-linecap="round"/>'
-        + '<path d="M60 330Q430 40 800 250" stroke-opacity=".22"/><path d="M-120 190Q330 -150 820 90" stroke-opacity=".18"/></g>'
-        + '<g><g stroke="#e9f8fc" stroke-width="1.2" fill="#0b4f6c"><rect x="-25" y="-4" width="16" height="8"/><rect x="9" y="-4" width="16" height="8"/><path d="M-9 0H-6M6 0H9"/><rect x="-6" y="-5" width="12" height="10" rx="1.5" fill="#ffc452" stroke="none"/></g>'
-        + '<animateMotion dur="' + (30 + i * 2) + 's" begin="-' + (11 + i * 3) + 's" repeatCount="indefinite" rotate="auto"><mpath href="#bo' + i + '"/></animateMotion></g>'
-        + '<circle r="3" fill="#ffc452"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#bo' + i + '"/></animateMotion></circle></svg>');
-    });
   })();
 
   /* ── Footer date ──────────────────────────────────────────── */
@@ -5038,9 +5027,9 @@
       var cut = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--home-cut')) || 0;   // cover hidden behind the first card
       dpr = Math.min(window.devicePixelRatio || 1, cap);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      if (W <= 620) { S0 = Math.min(W * 0.27, 120); cx = W * 0.5; cy0 = 62 + S0 * 1.45; }               // phone: globe above the name
-      else if (W < 1000) { S0 = Math.min(W * 0.18, H * 0.27); cx = W * 0.75; cy0 = 58 + (H - cut - 58) * 0.46; }
-      else { S0 = Math.min((H - cut - 116) * 0.335, W * 0.185); cx = W * 0.685; cy0 = 58 + (H - cut - 116) * 0.49; }
+      if (W <= 620) { S0 = Math.min(W * 0.24, 106); cx = W * 0.5; cy0 = 62 + S0 * 1.55; }               // phone: globe above the name
+      else if (W < 1000) { S0 = Math.min(W * 0.146, H * 0.238); cx = W * 0.73; cy0 = 58 + (H - cut - 58) * 0.46; }
+      else { S0 = Math.min((H - cut - 116) * 0.295, W * 0.163); cx = W * 0.70; cy0 = 58 + (H - cut - 116) * 0.49; }
       Z = Math.max(W <= 620 ? 0.72 : 0.9, Math.min(1.6, S0 / 185));
       draw();
     }
