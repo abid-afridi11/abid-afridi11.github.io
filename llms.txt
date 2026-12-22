@@ -19,6 +19,7 @@ Abid Afridi is a Marie Skłodowska-Curie Doctoral Fellow at Aalto University (Es
 
 ## Publications
 
+- [Context-Aware Multi-Link Communication for Cooperative Vehicle Perception in 5G NR V2X Networks](https://ieeexplore.ieee.org/document/11856912). D. Khan, S. Aslam, A. U. Rehman, A. Afridi, A. Manan, R. Wichman. IEEE Open Journal of the Communications Society, early access, 2026. DOI: 10.1109/OJCOMS.2026.3766247
 - [Spatial and Temporal Correlation of Interference in a Narrow Multibeam LEO Satellite Random Access Network](https://ieeexplore.ieee.org/document/11753550). I. Angervuori, A. Afridi, R. Wichman. IEEE Access, vol. 14, pp. 165592–165603, 2026. DOI: 10.1109/ACCESS.2026.3746718
 - [6G SDVN: UAV-Assisted VANETs for AI-Enabled Controller Selection and Heterogeneous Multi-Band Connectivity](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11457669). M. Rafid, A. Afridi, S. Sualiheen, A. Iqbal, I. Ali, A. Akhunzada. IEEE Open Journal of the Communications Society, vol. 7, pp. 3439–3450, 2026. DOI: 10.1109/OJCOMS.2026.3678705
 - [Enhancing Physical Layer Security in WPCNs With IRS and Controlled Jamming for 6G IoT Applications](https://ieeexplore.ieee.org/abstract/document/10820371). I. Hameed, A. Afridi, M.-S. Baek, H.-K. Song. IEEE Access, vol. 13, pp. 4670–4682, 2025. DOI: 10.1109/ACCESS.2024.3525036
