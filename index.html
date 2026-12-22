@@ -2942,6 +2942,15 @@
     .js[data-tab="education"] .brand-mark b, .js[data-tab="experience"] .brand-mark b, .js[data-tab="publications"] .brand-mark b, .js[data-tab="training"] .brand-mark b, .js[data-tab="awards"] .brand-mark b, .js[data-tab="skills"] .brand-mark b, .js[data-tab="contact"] .brand-mark b { display: none; }
     .js[data-tab="education"] .brand-mark svg[data-for="education"], .js[data-tab="experience"] .brand-mark svg[data-for="experience"], .js[data-tab="publications"] .brand-mark svg[data-for="publications"], .js[data-tab="training"] .brand-mark svg[data-for="training"], .js[data-tab="awards"] .brand-mark svg[data-for="awards"], .js[data-tab="skills"] .brand-mark svg[data-for="skills"], .js[data-tab="contact"] .brand-mark svg[data-for="contact"] { display: block; animation: markIn 0.55s cubic-bezier(.2,1.4,.4,1) both; }
     @keyframes markIn { from { opacity: 0; transform: scale(0.4) rotate(-25deg); } to { opacity: 1; transform: none; } }
+    /* email menu, shown only when no mail program opens */
+    .mail-menu { position: fixed; z-index: 1200; width: 216px; padding: 0.6rem; border-radius: 18px; background: var(--ink); color: #eaf6fa; border: 1px solid rgba(95,227,245,0.45); box-shadow: 0 18px 44px rgba(0,16,26,0.45); animation: mailIn 0.22s ease-out; }
+    .mail-menu[hidden] { display: none; }
+    .mail-menu p { margin: 0.15rem 0.5rem 0.4rem; font-size: 0.78rem; color: #a9cbd7; text-align: left; }
+    .mail-menu a, .mail-menu button { display: flex; align-items: center; gap: 0.65rem; width: 100%; min-height: 44px; padding: 0.35rem 0.5rem; border: 0; border-radius: 12px; background: none; color: #fff; font: inherit; font-size: 0.92rem; font-weight: 600; text-align: left; text-decoration: none; }
+    .mail-menu a:hover, .mail-menu a:focus-visible, .mail-menu button:hover, .mail-menu button:focus-visible { background: rgba(95,227,245,0.16); outline: none; }
+    .mail-menu i { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-style: normal; font-weight: 700; font-size: 0.86rem; color: #fff; }
+    .mail-menu i svg { width: 15px; height: 15px; }
+    @keyframes mailIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 <body id="top">
@@ -4503,6 +4512,42 @@
       box.hidden = !open;
     });
   });
+  /* ── Email links: the mail program opens first; where none is set up, a small menu offers webmail ── */
+  (function () {
+    var ADDRESS = 'abid.afridi@aalto.fi', to = encodeURIComponent(ADDRESS), timer = 0, from = null;
+    var menu = document.createElement('div');
+    menu.className = 'mail-menu'; menu.hidden = true; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Write an email');
+    menu.innerHTML = '<p>Write an email with</p>'
+      + '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '" target="_blank" rel="noopener"><i style="background:#ea4335">G</i>Gmail</a>'
+      + '<a href="https://outlook.office.com/mail/deeplink/compose?to=' + to + '" target="_blank" rel="noopener"><i style="background:#0f6cbd">O</i>Outlook</a>'
+      + '<button type="button"><i style="background:#08617f"><svg aria-hidden="true"><use href="#i-doc"/></svg></i>Copy address</button>';
+    document.body.appendChild(menu);
+    function cancel() { clearTimeout(timer); timer = 0; }
+    function close(back) { if (!menu.hidden) { menu.hidden = true; if (back && from) from.focus(); } }
+    function open() {
+      timer = 0; if (!from || document.hidden || !document.hasFocus()) return;     // a mail program has taken over
+      menu.hidden = false;
+      var r = from.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight, left = r.left - w - 12, top = r.top + r.height / 2 - h / 2;
+      if (left < 8) { left = r.left; top = r.top - h - 10 < 66 ? r.bottom + 10 : r.top - h - 10; }
+      menu.style.left = Math.max(8, Math.min(left, innerWidth - w - 8)) + 'px';
+      menu.style.top = Math.max(66, Math.min(top, innerHeight - h - 8)) + 'px';
+      menu.querySelector('a').focus({ preventScroll: true });
+    }
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      a.addEventListener('click', function () { cancel(); close(); from = a; timer = setTimeout(open, 600); });
+    });
+    addEventListener('blur', cancel); addEventListener('pagehide', cancel);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) cancel(); });
+    document.addEventListener('pointerdown', function (e) { if (!menu.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
+    addEventListener('scroll', function () { close(); }, { passive: true }); addEventListener('hashchange', function () { cancel(); close(); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(close, 0); }); });
+    menu.querySelector('button').addEventListener('click', function () {
+      close(true);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ADDRESS).then(function () { toast('Email address copied'); }, function () { toast(ADDRESS); });
+      else toast(ADDRESS);
+    });
+  })();
   function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
   document.querySelectorAll('[data-bib]').forEach(function (btn) {
     btn.addEventListener('click', function () {
